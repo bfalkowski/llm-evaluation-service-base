@@ -140,7 +140,9 @@ jobs:
         id: metadata
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository }}
+          # A fixed name: the Helm chart pulls this image, and the repository
+          # name on GitHub is now different.
+          images: ghcr.io/bfalkowski/llm-evaluation-service-starter
           flavor: |
             latest=false
           tags: |
