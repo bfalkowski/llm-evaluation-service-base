@@ -7,7 +7,7 @@ This repository provides a small AI-adjacent platform service with clean API bou
 Companion repositories:
 
 - Deployment config: `https://github.com/bfalkowski/llm-evaluation-service-deploy`
-- Streamlit console: `https://github.com/bfalkowski/llm-evaluation-console`
+- Streamlit console: `https://github.com/bfalkowski/llm-evaluation-service-console`
 
 ## Features
 
@@ -385,7 +385,7 @@ For Helm-based managed Kubernetes configuration, see the companion deployment re
 
 That chart can deploy this service, optional demo Postgres, migration jobs, and the
 companion Streamlit console. The console image is published from:
-`https://github.com/bfalkowski/llm-evaluation-console`.
+`https://github.com/bfalkowski/llm-evaluation-service-console`.
 
 For the broader deployment roadmap, see:
 `https://github.com/bfalkowski/llm-evaluation-service-deploy/blob/main/docs/roadmap.md`.
@@ -509,3 +509,7 @@ Common production additions include:
 7. CI pipeline running tests, linting, type checks, image build, and vulnerability scanning.
 8. Deployment overlays for local, staging, and production environments.
 9. Explicit prompt/answer retention policy and governance controls.
+
+## License
+
+[MIT](LICENSE)
