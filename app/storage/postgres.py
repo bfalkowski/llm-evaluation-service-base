@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import DateTime, Integer, Select, String, Text, select, text
+from sqlalchemy import DateTime, Integer, String, Text, select, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import UUID as PostgresUUID
 from sqlalchemy.exc import SQLAlchemyError
@@ -79,7 +79,7 @@ class PostgresJobRepository:
         project_id: str | None = None,
         limit: int = 50,
     ) -> list[EvaluationJob]:
-        statement: Select[tuple[EvaluationJobRow]] = (
+        statement = (
             select(EvaluationJobRow)
             .where(EvaluationJobRow.tenant_id == tenant_id)
             .order_by(EvaluationJobRow.created_at.desc())
