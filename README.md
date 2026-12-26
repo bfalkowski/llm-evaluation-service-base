@@ -466,6 +466,8 @@ APP_OTEL_EXPORTER=none uvicorn app.main:app --reload
 
 The service includes an optional demo JWT boundary for local and portfolio workflows. Set `APP_AUTH_ENABLED=true` and provide `APP_AUTH_DEMO_SECRET` to require `Authorization: Bearer <token>` on evaluation routes. Demo tokens are HMAC-signed and can be generated with `scripts/create_demo_jwt.py`.
 
+The demo defaults are for a laptop only. When `APP_ENVIRONMENT` is not `local`, the API refuses to start if auth is off, if `APP_AUTH_DEMO_SECRET` is not set, or if it has fewer than 32 characters. The default signing secret is public, so a shared environment must never run on it. Generate a secret with `openssl rand -hex 32`.
+
 Production deployments should replace the demo shared-secret validator with an identity-provider-backed OIDC/JWKS validator, tenant/project authorization checks, token rotation, and platform-managed secrets. External read endpoints return `404` for cross-tenant job lookups. This is an application-level guard for the starter, not a replacement for production authorization or database-level isolation. Production deployments may add Postgres Row-Level Security or equivalent database controls.
 
 The service includes a small in-memory fixed-window rate limiter for local development and single-process demos. It protects job submission, job reads, and job listing with separate configurable limits. Production deployments should enforce shared rate limits at the API gateway, ingress, or with a shared backend such as Redis so limits apply consistently across replicas.

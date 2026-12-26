@@ -14,7 +14,7 @@ from app.api.health import router as health_router
 from app.api.metrics import router as metrics_router
 from app.api.routes import router as evaluation_router
 from app.core.audit import AuditRecorder
-from app.core.config import get_settings
+from app.core.config import check_api_settings, get_settings
 from app.core.errors import AppError, app_error_handler, unhandled_error_handler
 from app.core.logging import configure_logging, new_request_id, request_id_var
 from app.core.metrics import record_http_request
@@ -96,6 +96,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    check_api_settings(settings)
     app = FastAPI(title="LLM Evaluation Service", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
